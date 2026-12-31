@@ -120,7 +120,8 @@ const g=new THREE.Mesh(new THREE.PlaneGeometry(size*3,size*3), new THREE.MeshLam
 g.rotation.x=-Math.PI/2; g.position.set(cen[0],mn[1]-1,cen[2]); scene.add(g);
 
 // controlos proprios (sem dependencias)
-let yaw=-0.6, pitch=-0.42, dist=size*1.45*(innerWidth<innerHeight?1.32:1), target=[cen[0],cen[1],cen[2]];
+function fitK(){const a=innerWidth/innerHeight;return a<1.4?Math.min(2.3,Math.pow(1.4/a,0.72)):1;}
+let yaw=-0.6, pitch=-0.42, dist=size*1.45*fitK(), target=[cen[0],cen[1],cen[2]];
 function aplica(){
   const cy=Math.cos(pitch), sy=Math.sin(pitch);
   camera.position.set(
@@ -176,7 +177,7 @@ function setCorte(x){
 }
 function aplicaVista(nome){
   const v=VISTAS[nome]||VISTAS.persp;
-  yaw=v.yaw; pitch=v.pitch; dist=size*v.dist*(innerWidth<innerHeight?1.32:1); target=[v.t[0],v.t[1],v.t[2]];
+  yaw=v.yaw; pitch=v.pitch; dist=size*v.dist*fitK(); target=[v.t[0],v.t[1],v.t[2]];
   document.querySelectorAll('#btns button').forEach(x=>x.classList.toggle('on',x.dataset.v===nome));
   setCorte(nome==='corte'? cen[0]+6 : null);
   aplica();
